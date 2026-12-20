@@ -52,7 +52,7 @@ internal class KeyedValueDataStoreImpl(
                 ?: throw KeyedValueDataStoreException.NotFoundException(k.storeKey)
         }
             .map { Result.success(it) }
-            .catch { Result.failure<T>(it) }
+            .catch { emit(Result.failure(it)) }
     }
 
     override suspend fun <T> setSerializable(
@@ -85,7 +85,7 @@ internal class KeyedValueDataStoreImpl(
                 ?: throw KeyedValueDataStoreException.NotFoundException(k.storeKey)
         }
             .map { Result.success(it) }
-            .catch { Result.failure<T>(it) }
+            .catch { emit(Result.failure(it)) }
     }
 
     override suspend fun resetDataStore(dataStoreName: String): Result<Unit> = runCatching {
