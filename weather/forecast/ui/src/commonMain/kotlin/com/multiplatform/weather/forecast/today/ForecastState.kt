@@ -16,7 +16,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
@@ -38,7 +38,7 @@ internal data class ForecastState(
     val numberOfDays: Int = settings.days,
     val city: City = City.Defaults,
     val currentLocalDateTime: LocalDateTime = Clock.System.now().toLocalDateTime(
-        timeZone = TimeZone.currentSystemDefault(),
+        timeZone = TimeZoneContext.System.currentTimeZone(),
     ),
 ) {
 

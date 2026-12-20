@@ -12,7 +12,7 @@ import com.multiplatform.weather.forecast.today.WeatherNextDayDescriptionState
 import com.multiplatform.weather.settings.Settings
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
@@ -24,7 +24,7 @@ internal data class ForecastNextDaysState(
     val settings: Settings = Settings.Defaults,
     val city: City = City.Defaults,
     val currentLocalDateTime: LocalDateTime = Clock.System.now().toLocalDateTime(
-        timeZone = TimeZone.currentSystemDefault(),
+        timeZone = TimeZoneContext.System.currentTimeZone(),
     ),
 ) {
 

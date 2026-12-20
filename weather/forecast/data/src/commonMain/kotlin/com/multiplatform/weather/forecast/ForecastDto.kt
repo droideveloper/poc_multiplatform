@@ -9,7 +9,8 @@ import com.multiplatform.weather.core.measure.UvIndexAmount
 import com.multiplatform.weather.core.measure.WindAmount
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.SerialName
@@ -70,9 +71,9 @@ internal fun AverageDto.toDomain(): List<Average> =
         val sunrise = LocalDateTime.parse(sunrises[index], LocalDateTime.Formats.ISO)
         val sunset = LocalDateTime.parse(sunsets[index], LocalDateTime.Formats.ISO)
 
-        val timeZone = TimeZone.of("GMT+0000")
-        val sunriseInstant = sunrise.toInstant(timeZone)
-        val sunsetInstant = sunset.toInstant(timeZone)
+        val timeZone = TimeZoneContext.System.get("GMT+0000")
+        val sunriseInstant = sunrise.toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE)
+        val sunsetInstant = sunset.toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE)
 
         val minTemperature = minTemperatures[index]
         val maxTemperature = maxTemperatures[index]
@@ -84,8 +85,8 @@ internal fun AverageDto.toDomain(): List<Average> =
 
         Average(
             time = date,
-            sunset = sunsetInstant.toLocalDateTime(TimeZone.currentSystemDefault()),
-            sunrise = sunriseInstant.toLocalDateTime(TimeZone.currentSystemDefault()),
+            sunset = sunsetInstant.toLocalDateTime(TimeZoneContext.System.currentTimeZone()),
+            sunrise = sunriseInstant.toLocalDateTime(TimeZoneContext.System.currentTimeZone()),
             minTemperature = TemperatureAmount.celsius(minTemperature),
             maxTemperature = TemperatureAmount.celsius(maxTemperature),
             minApparentTemperature = TemperatureAmount.celsius(minApparentTemperature),

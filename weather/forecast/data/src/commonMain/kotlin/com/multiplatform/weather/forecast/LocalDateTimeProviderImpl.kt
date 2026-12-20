@@ -5,6 +5,7 @@ package com.multiplatform.weather.forecast
 import com.multiplatform.td.core.environment.Environment
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -17,7 +18,7 @@ internal class LocalDateTimeProviderImpl(
     private val timeZone by lazy {
         when {
             environment.isMock -> TimeZone.UTC
-            else -> TimeZone.currentSystemDefault()
+            else -> TimeZoneContext.System.currentTimeZone()
         }
     }
 
